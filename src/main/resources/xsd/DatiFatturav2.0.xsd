@@ -381,6 +381,9 @@
 	  <xs:enumeration value="TD11">
         <xs:annotation><xs:documentation>Acquisto servizi intra</xs:documentation></xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="TD20">
+        <xs:annotation><xs:documentation>Autofattura</xs:documentation></xs:annotation>
+      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   
