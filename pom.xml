@@ -19,7 +19,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<artifactId>sigla-ws-client</artifactId>
 	<groupId>it.cnr.si.sigla</groupId>
-	<version>0.0.6</version>
+	<version>0.0.7-SNAPSHOT</version>
 	<parent>
 		<artifactId>archetype</artifactId>
 		<groupId>it.cnr.si</groupId>
@@ -198,6 +198,6 @@
 	<scm>
 		<connection>scm:git:ssh://git@git.si.cnr.it/dev/sigla-ws-client.git</connection>
 		<developerConnection>scm:git:ssh://git@git.si.cnr.it/dev/sigla-ws-client.git</developerConnection>
-		<tag>0.0.6</tag>
+		<tag>HEAD</tag>
 	</scm>
 </project>
