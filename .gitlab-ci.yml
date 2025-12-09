@@ -31,7 +31,7 @@ cache:
 
 maven-deploy:
   stage: deploy
-  image: maven:alpine
+  image: maven:3.6.3-openjdk-17
   script:
     - mvn clean deploy $MAVEN_CLI_OPTS -Pprod
   only:
@@ -41,7 +41,7 @@ maven-deploy:
 
 maven-install:
   stage: deploy
-  image: maven:alpine
+  image: maven:3.6.3-openjdk-17
   script:
     - mvn clean deploy $MAVEN_CLI_OPTS
   except:
@@ -51,7 +51,7 @@ maven-install:
 #la release è opzionale e manuale.
 Perform Maven Release:
   stage: release
-  image: maven:alpine
+  image: maven:3.6.3-openjdk-17
   script:
     - 'which git || (apk add --update git && rm -rf /var/cache/apk/*)'
     # Install ssh-agent if not already installed, it is required by Docker.
