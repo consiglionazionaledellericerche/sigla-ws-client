@@ -67,17 +67,21 @@ Perform Maven Release:
     # WARNING: Use this only with the Docker executor, if you use it with shell
     # you will overwrite your user's SSH config.
     - mkdir -p ~/.ssh
+    - '[[ -f /.dockerenv ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
+    - git config --global user.email "marco.spasiano@cnr.it"
+    - git config --global user.name "marco.spasiano"
+    - git checkout -B "$CI_COMMIT_REF_NAME"
+
     # Install GPG
     - 'command -v gpg || (apt-get update && apt-get install -y gnupg && rm -rf /var/lib/apt/lists/*)'
-
     # Prepare GPG configuration
     - mkdir -p /root/.gnupg
     - chmod 700 /root/.gnupg
     - echo "pinentry-mode loopback" > /root/.gnupg/gpg.conf
     - echo "allow-loopback-pinentry" > /root/.gnupg/gpg-agent.conf
-
     # Import GPG private key
     - gpg --batch --import <(echo "$GPG_PRIVATE_KEY")
+
     - mvn release:clean release:prepare -Darguments="-Dgpg.passphrase=$GPG_PASSPHRASE -DskipTests" -Dresume=false -B $MAVEN_CLI_CENTRAL_OPTS -DscmCommentPrefix="[ci skip]"
     - mvn release:perform -Darguments="-Dgpg.passphrase=$GPG_PASSPHRASE -DskipTests" -Dresume=false -B $MAVEN_CLI_CENTRAL_OPTS -DscmCommentPrefix="[ci skip]"
   only:
