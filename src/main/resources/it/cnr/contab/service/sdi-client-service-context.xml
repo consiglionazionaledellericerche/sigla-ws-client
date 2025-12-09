@@ -22,15 +22,16 @@
     http://www.springframework.org/schema/beans/spring-beans.xsd">
     
 	<bean id="baseMarshaller" class="org.springframework.oxm.jaxb.Jaxb2Marshaller">
-		<property name="contextPaths">
-      		<list>
-        		<value>it.gov.fatturapa.sdi.ws.ricezione.v1_0.types</value>      		    
-      		    <value>it.gov.fatturapa.sdi.ws.trasmissione.v1_0.types</value>
-        		<value>it.gov.agenziaentrate.ivaservizi.docs.xsd.fatture.v1</value>
-        		<value>it.gov.fatturapa.sdi.messaggi.v1</value>
-        		<value>it.gov.fatturapa.sdi.monitoraggio.v1</value>
-       		</list>
-    	</property>
+        <property name="packagesToScan">
+            <list>
+                <value>it.gov.fatturapa.sdi.ws.ricezione.v1_0.types</value>
+                <value>it.gov.fatturapa.sdi.ws.trasmissione.v1_0.types</value>
+                <value>it.gov.agenziaentrate.ivaservizi.docs.xsd.fatture.v1</value>
+                <value>it.gov.fatturapa.sdi.messaggi.v1</value>
+                <value>it.gov.fatturapa.sdi.monitoraggio.v1</value>
+            </list>
+        </property>
+        <property name="checkForXmlRootElement" value="false"/>
 		<property name="schemas">
 			<list>
 				<value>classpath:xsd/TrasmissioneTypes_v1.1.xsd</value>
