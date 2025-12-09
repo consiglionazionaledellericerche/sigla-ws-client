@@ -71,10 +71,9 @@ Perform Maven Release:
     - git config --global user.email "marco.spasiano@cnr.it"
     - git config --global user.name "marco.spasiano"
     - git checkout -B "$CI_COMMIT_REF_NAME"
-
-    # Add gpg private key
-    - 'which gnupg || ( apk add --update gnupg && rm -rf /var/cache/apk/*)'
-    - gpg -v --list-keys
+    # Install GPG
+    - 'command -v gpg || (apt-get update && apt-get install -y gnupg && rm -rf /var/lib/apt/lists/*)'
+    # Import GPG keys
     - echo "pinentry-mode loopback" > /root/.gnupg/gpg.conf
     - echo "allow-loopback-pinentry" > /root/.gnupg/gpg-agent.conf
     - gpg --batch --import <(echo "$GPG_PRIVATE_KEY")
