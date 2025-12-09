@@ -53,14 +53,13 @@ Perform Maven Release:
   stage: release
   image: maven:3.6.3-openjdk-17
   script:
-    - 'which git || (apk add --update git && rm -rf /var/cache/apk/*)'
-    # Install ssh-agent if not already installed, it is required by Docker.
-    # (change apt-get to yum if you use a CentOS-based image)
-    - 'which ssh-agent || ( apk add --update openssh-client && rm -rf /var/cache/apk/*)'
-
-    # Run ssh-agent (inside the build environment)
+    # Install git if missing
+    - 'command -v git || (apt-get update && apt-get install -y git && rm -rf /var/lib/apt/lists/*)'
+    # Install ssh-agent + ssh client if missing
+    - 'command -v ssh-agent || (apt-get update && apt-get install -y openssh-client && rm -rf /var/lib/apt/lists/*)'
+    # Run ssh-agent
     - eval $(ssh-agent -s)
-
+    -
     # Add the SSH key stored in GIT_SSH_PRIV_KEY variable to the agent store
     - ssh-add <(echo "$GIT_SSH_PRIV_KEY")
 
