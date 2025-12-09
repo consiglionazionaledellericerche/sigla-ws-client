@@ -20,7 +20,7 @@
 	<name>SIGLA WS Client</name>
 	<artifactId>sigla-ws-client</artifactId>
 	<groupId>it.cnr.si.sigla</groupId>
-	<version>0.0.7-SNAPSHOT</version>
+	<version>1.0.1-SNAPSHOT</version>
 	<parent>
 		<artifactId>archetype</artifactId>
 		<groupId>it.cnr.si</groupId>
