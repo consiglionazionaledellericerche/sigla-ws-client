@@ -30,6 +30,9 @@
 		<java.version>17</java.version>
 		<maven.compiler.source>17</maven.compiler.source>
 		<maven.compiler.target>17</maven.compiler.target>
+		<jakarta.xml.bind.version>4.0.2</jakarta.xml.bind.version>
+		<jakarta.xml.ws.version>4.0.2</jakarta.xml.ws.version>
+		<jakarta.activation.version>2.1.3</jakarta.activation.version>
 	</properties>
 	<build>
 		<pluginManagement>
@@ -52,7 +55,7 @@
 						<quiet>true</quiet>
 					</configuration>
 				</plugin>
-				<!--This plugin's configuration is used to store Eclipse m2e settings 
+				<!--This plugin's configuration is used to store Eclipse m2e settings
 					only. It has no influence on the Maven build itself. -->
 				<plugin>
 					<groupId>org.eclipse.m2e</groupId>
@@ -63,9 +66,9 @@
 							<pluginExecutions>
 								<pluginExecution>
 									<pluginExecutionFilter>
-										<groupId>org.codehaus.mojo</groupId>
+										<groupId>com.sun.xml.ws</groupId>
 										<artifactId>jaxws-maven-plugin</artifactId>
-										<versionRange>[1.0,)</versionRange>
+										<versionRange>[4.0,)</versionRange>
 										<goals>
 											<goal>wsimport</goal>
 										</goals>
@@ -103,10 +106,11 @@
 				<artifactId>maven-surefire-plugin</artifactId>
 				<version>3.2.3</version>
 			</plugin>
+			<!-- Plugin JAXB aggiornato per Jakarta -->
 			<plugin>
-				<groupId>org.jvnet.jaxb2.maven2</groupId>
-				<artifactId>maven-jaxb2-plugin</artifactId>
-				<version>0.15.3</version>
+				<groupId>org.jvnet.jaxb</groupId>
+				<artifactId>jaxb-maven-plugin</artifactId>
+				<version>4.0.8</version>
 				<configuration>
 					<schemaDirectory>${project.basedir}/src/main/resources/xsd</schemaDirectory>
 					<bindingDirectory>${project.basedir}/src/main/resources/xsd</bindingDirectory>
@@ -114,18 +118,12 @@
 					<extension>true</extension>
 					<plugins>
 						<plugin>
-							<groupId>org.jvnet.jaxb2_commons</groupId>
-							<artifactId>jaxb2-basics</artifactId>
-							<version>0.5.3</version>
-						</plugin>
-						<plugin>
-							<groupId>org.jvnet.jaxb2_commons</groupId>
-							<artifactId>jaxb2-basics-annotate</artifactId>
-							<version>0.5.3</version>
+							<groupId>org.jvnet.jaxb</groupId>
+							<artifactId>jaxb-plugins</artifactId>
+							<version>4.0.8</version>
 						</plugin>
 					</plugins>
 					<args>
-						<arg>-Xannotate</arg>
 						<arg>-XtoString</arg>
 						<arg>-Xinheritance</arg>
 					</args>
@@ -138,57 +136,97 @@
 						</goals>
 					</execution>
 				</executions>
+				<dependencies>
+					<dependency>
+						<groupId>jakarta.xml.bind</groupId>
+						<artifactId>jakarta.xml.bind-api</artifactId>
+						<version>${jakarta.xml.bind.version}</version>
+					</dependency>
+					<dependency>
+						<groupId>com.sun.xml.bind</groupId>
+						<artifactId>jaxb-impl</artifactId>
+						<version>${jakarta.xml.bind.version}</version>
+					</dependency>
+				</dependencies>
 			</plugin>
 		</plugins>
 	</build>
 	<dependencies>
+		<!-- Jakarta XML Binding API (sostituisce javax.xml.bind) -->
 		<dependency>
-			<groupId>javax.xml.bind</groupId>
-			<artifactId>jaxb-api</artifactId>
-			<version>2.2.12</version>
+			<groupId>jakarta.xml.bind</groupId>
+			<artifactId>jakarta.xml.bind-api</artifactId>
+			<version>${jakarta.xml.bind.version}</version>
 		</dependency>
 		<dependency>
-			<groupId>javax.activation</groupId>
-			<artifactId>activation</artifactId>
-			<version>1.1.1</version>
+			<groupId>com.sun.xml.bind</groupId>
+			<artifactId>jaxb-impl</artifactId>
+			<version>${jakarta.xml.bind.version}</version>
+			<scope>runtime</scope>
+		</dependency>
+
+		<!-- Jakarta Activation (sostituisce javax.activation) -->
+		<dependency>
+			<groupId>jakarta.activation</groupId>
+			<artifactId>jakarta.activation-api</artifactId>
+			<version>${jakarta.activation.version}</version>
 		</dependency>
 		<dependency>
-            <groupId>org.jvnet.jaxb2_commons</groupId>
-            <artifactId>jaxb2-basics-runtime</artifactId>
-            <version>1.11.1</version>
+			<groupId>org.eclipse.angus</groupId>
+			<artifactId>angus-activation</artifactId>
+			<version>2.0.2</version>
+			<scope>runtime</scope>
+		</dependency>
+
+		<!-- Jakarta XML Web Services (sostituisce javax.xml.ws) -->
+		<dependency>
+			<groupId>jakarta.xml.ws</groupId>
+			<artifactId>jakarta.xml.ws-api</artifactId>
+			<version>4.0.2</version>
+		</dependency>
+		<dependency>
+			<groupId>com.sun.xml.ws</groupId>
+			<artifactId>jaxws-rt</artifactId>
+			<version>${jakarta.xml.ws.version}</version>
 			<scope>provided</scope>
-        </dependency>
+		</dependency>
+
+		<!-- Jakarta JWS (sostituisce javax.jws) -->
 		<dependency>
-			<groupId>javax.xml.ws</groupId>
-			<artifactId>jaxws-api</artifactId>
-			<version>2.1</version>
-			<type>jar</type>
+			<groupId>jakarta.jws</groupId>
+			<artifactId>jakarta.jws-api</artifactId>
+			<version>3.0.0</version>
 			<scope>provided</scope>
 		</dependency>
+
+		<!-- JAXB2 Basics Runtime aggiornato -->
 		<dependency>
-			<groupId>javax.jws</groupId>
-			<artifactId>jsr181-api</artifactId>
-			<version>1.0-MR1</version>
-			<type>jar</type>
-			<scope>provided</scope>
-		</dependency>
-		<dependency>
-			<groupId>commons-codec</groupId>
-			<artifactId>commons-codec</artifactId>
-			<version>1.3</version>
-			<scope>provided</scope>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework.ws</groupId>
-			<artifactId>spring-ws-core</artifactId>
-			<version>2.3.0.RELEASE</version>
+			<groupId>org.jvnet.jaxb</groupId>
+			<artifactId>jaxb-plugins</artifactId>
+			<version>4.0.8</version>
 			<scope>provided</scope>
 		</dependency>
 
 		<dependency>
+			<groupId>commons-codec</groupId>
+			<artifactId>commons-codec</artifactId>
+			<version>1.17.1</version>
+			<scope>provided</scope>
+		</dependency>
+
+		<!-- Spring WS aggiornato per Jakarta -->
+		<dependency>
+			<groupId>org.springframework.ws</groupId>
+			<artifactId>spring-ws-core</artifactId>
+			<version>4.0.11</version>
+			<scope>provided</scope>
+		</dependency>
+
+		<!-- JUnit aggiornato -->
+		<dependency>
 			<groupId>junit</groupId>
 			<artifactId>junit</artifactId>
-			<version>4.10</version>
+			<version>4.13.2</version>
 			<scope>test</scope>
 		</dependency>
 	</dependencies>

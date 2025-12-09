@@ -23,7 +23,7 @@ import it.gov.fatturapa.sdi.ws.ricezione.v1_0.types.RispostaSdINotificaEsitoType
 
 import java.io.IOException;
 
-import javax.xml.bind.JAXBElement;
+import jakarta.xml.bind.JAXBElement;
 
 import org.springframework.oxm.Marshaller;
 import org.springframework.oxm.Unmarshaller;
